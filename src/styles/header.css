@@ -1,0 +1,14 @@
+@media (min-width: 300px){
+    #nav{
+        border: 2.5px solid #65C0E0;
+    }
+    .button_menuNav{
+        background-color: #384E54;
+    }
+    #button_menu{
+        top: 40px;
+        background-color: #65C0E0;
+        color: #243338;
+    }
+
+}

@@ -1,0 +1,54 @@
+/*          CSS Sıfırlama
+/*
+    josh's Custom CSS Reset
+    https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+/* Daha sezgisel kutu boyutlandırma
+margin ve padding ide boyutun içinden sayar */
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+/* Margin sıfırlama */
+*{
+    margin: 0;
+}
+body{
+    /* Satır aralığı */
+    line-height: 1.3;
+    /* Yazı cilalama */
+    -webkit-font-smoothing: antialiased;
+    /* Arka pilan rengi */
+    background-color: #263338;
+}
+img, picture, video, canvas, svg{
+    display: block;
+    width: 100%;
+}
+input, button, textarea, select{
+    font: inherit;
+    /* Metin Rengi */
+    color: #B4DAE4;
+}
+/* Metin taşmalarını önlemek için */
+p, h1, h2, h3, h4, h5, h6{
+    overflow-wrap: break-word;
+    /* Menit Rengi */
+    color: #B4DAE4;
+}
+/* Satır kaydırma iyileştirme */
+p{
+    text-wrap:balance;
+}
+/********************************************/
+
+@media (min-width: 300px){
+  #root{
+    display: flex;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 12px;
+  }
+
+
+}
+

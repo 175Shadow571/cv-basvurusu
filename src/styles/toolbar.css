@@ -1,0 +1,14 @@
+@media (min-width: 300px){
+    #toolbar{
+        border: 2.5px solid #e08565;
+    }
+    .button_menuTollbar{
+        background-color: #543e38;
+        color: #e4beb4;
+    }
+    #button_araclar{
+        top: 122px;
+        background-color: #e08565;
+        color: #382924;
+    }
+}

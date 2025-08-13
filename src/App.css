@@ -1,0 +1,45 @@
+@media (min-width:300px) {
+    .menuBar{
+        position: absolute;
+        top: 50%;
+        left: -100px;
+        display: flex;
+        flex-direction: column;
+        width: 100px;
+        gap: 16px;
+        border: 2.5px solid black;
+        border-radius: 15px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 4px;
+        padding-right: 4px;
+        height: 85vh;
+
+        transform: translateX(0) translatey(-50%);
+        transition: transform ease-out 0.5s;
+    }
+
+    .button_menu{
+        background-color: inherit;
+        border: none;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-weight: bold;
+        border-radius: 15px;
+        padding: 12px;
+    }
+
+    .button_menuBar{
+        position: absolute;
+        right: -57px;
+        transform: rotate(90deg);
+        padding: 0px;
+        height: 35px;
+        width: 75px;
+        border-radius: 8px 8px 0 0;
+        border: none;
+    }
+    
+    .navAc{
+        transform: translateX(calc(100% + 47px)) translateY(-50%);
+    }
+}
