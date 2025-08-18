@@ -41,14 +41,4 @@ p{
 }
 /********************************************/
 
-@media (min-width: 300px){
-  #root{
-    display: flex;
-    align-items: center;
-    min-height: 100dvh;
-    padding: 12px;
-  }
-
-
-}
 

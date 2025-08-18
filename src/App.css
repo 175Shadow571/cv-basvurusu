@@ -1,6 +1,12 @@
 @media (min-width:300px) {
+    main{
+        min-height: 100dvh;        
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
     .menuBar{
-        position: absolute;
+        position: fixed;
         top: 50%;
         left: -100px;
         display: flex;
@@ -37,9 +43,23 @@
         width: 75px;
         border-radius: 8px 8px 0 0;
         border: none;
+
+        animation: button_menuBarAcilisi 1s ease-in-out ;
     }
     
     .navAc{
         transform: translateX(calc(100% + 47px)) translateY(-50%);
+    }
+
+
+    @keyframes button_menuBarAcilisi {
+        0%{
+            transform: translateX(-35px) rotate(90deg);
+        }
+        35%{
+            transform: translateX(5px) rotate(90deg);
+        }100%{
+            transform: translateX(0) rotate(90deg);
+        }
     }
 }

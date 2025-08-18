@@ -1,0 +1,163 @@
+@media (min-width:300px) {
+    #sayfaDuzenlemeKısmı input, textarea{
+        color: #382924;
+        background-color: inherit;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0;
+        border-bottom: 2.5px dashed black;
+    }
+    #sayfaDuzenlemeKısmı h1, h2, h3, p, label{
+        color: black;
+        font-family: 'Times New Roman', Times, serif;
+        
+    }
+    #sayfaDuzenlemeKısmı label, input, textarea{
+        font-weight: 600;
+    }
+    #sayfaDuzenlemeKısmı textarea{
+        line-height: 1;
+        resize: vertical;
+    }
+    #sayfaDuzenlemeKısmı{
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-content: center;
+        box-shadow:  0 0 10px 1px #DBB7AB;
+        border-radius: 10px;
+        padding: 18px;
+        background-color: #ABDBD0;
+        margin: min(22px);
+
+        transition: max-height 0.5s ease-out;
+    }
+
+    #sayfaDuzenlemeKısmı form>div, #div_cvBaslik{
+        display: flex;
+        flex-direction: column;
+    }
+
+    #sayfaDuzenlemeKısmı #div_cvBaslik input{
+        margin-bottom: 4px;
+    }
+    #sayfaDuzenlemeKısmı #kisiselBilgiler{
+        border: 2.5px solid rgba(0, 0, 0);
+        border-radius: 18px;
+    }
+    #sayfaDuzenlemeKısmı #kisiselBilgiler, .egitimVeDeneyimAlanlari{
+        margin: 4px;
+        padding: 12px;
+    }
+
+    #sayfaDuzenlemeKısmı .button_ekle{
+        width: 62px;
+        height: 32px;
+        border-radius: 16px;
+        border: 0;
+        color: black;
+        cursor: pointer;
+        border: 1px solid black;
+        box-shadow: -3px 5px 10px -2px black;
+    }
+
+    #sayfaDuzenlemeKısmı .egitimVeDeneyimAlanlari>div:first-child{
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 6px;
+        border-bottom: 1.5px solid black;
+    }
+
+    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton button, .div-deneyimlerAcKapaButton button{
+        background-color: inherit;
+        border: none;
+        cursor: pointer;
+    }
+    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton button img, .div-deneyimlerAcKapaButton button img{
+        width: 28px;
+        transition: transform 0.8s ease-in-out;
+    }
+
+    #sayfaDuzenlemeKısmı .denemyimKapsayici, .egitimKapsayici{
+        margin-top: 12px;
+        
+        animation: eklemeAnimasyonu 0.7s ease-out ;
+    }
+
+    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton, .div-deneyimlerAcKapaButton{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 12px 12px 0 0;
+    }
+
+    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton > div:first-of-type, .div-deneyimlerAcKapaButton > div:first-of-type{
+        display: flex;
+    }
+    #sayfaDuzenlemeKısmı .div-formEgitim, .div-formEgitim{        
+        width: 90%;
+        border-radius: 0 0 12px 12px;
+        transform-origin: top center;
+    }
+
+    #sayfaDuzenlemeKısmı .div-formEgitim, .div-formEgitim,
+     .div-egitimAcKapaButton, .div-deneyimlerAcKapaButton{
+        background-color: #789C93;
+        padding: 12px;
+        width: 100%;
+
+    }
+
+    #sayfaDuzenlemeKısmı .formKapali{
+        border-radius: 12px 12px 12px 12px;
+        transition: border-radius 0.5s ease-in-out;
+    }
+
+    #sayfaDuzenlemeKısmı .okAnimasyonu{
+        transform: rotate(-180deg);
+    }
+
+
+    #sayfaDuzenlemeKısmı .formAc{
+        animation: formAc 0.7s ease-out forwards;
+    }
+
+    #sayfaDuzenlemeKısmı .formKapat{
+        animation: formKapat 0.7s ease-out forwards;
+    }
+    
+    #sayfaDuzenlemeKısmı .formSil{
+        transition: opacity 0.6s ease, filter 0.6s ease;
+
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    @keyframes eklemeAnimasyonu {
+        0%{
+            transform: scaleY(0);
+        }
+        80%{
+            transform: scaleY(1.1);
+        }
+        100%{
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes formAc {
+        from{
+            transform: scaleY(0);
+        }to{
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes formKapat {
+        from{
+            transform: scaleY(1);
+        }to{
+            transform: scaleY(0);
+        }
+    }
+
+
+}
