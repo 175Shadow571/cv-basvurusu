@@ -1,10 +1,9 @@
-import { useEffect, useState} from "react"
+import { useEffect, useState, useRef} from "react"
 import "../styles/cvDuzenle.css"
-/* import img_email from "../assets/mail.png"
-import img_lokasyon from "../assets/lokasyon.png"
-import img_telefon from "../assets/telefon.png" */
+import CvSayfaOlusturucu from "./CvSayfaOlusturucu"
 import img_sil from "../assets/copKutusu.svg"
 import img_ok from "../assets/ok.svg"
+import img_uzunOk from "../assets/uzunOk.svg"
 
 function BaslikGorunumu({
     className, 
@@ -188,9 +187,6 @@ function InputDeneyimlerAlaniOlustur({
 
 export default function CvDuzenle(){
 
-    useEffect(()=>{
-        
-    })
     
     const [cvIsmi, setCvIsmi] = useState("")
 
@@ -250,7 +246,7 @@ export default function CvDuzenle(){
         }])
 
     }
-
+    
     const egitimAlanSil = (id, islem)=>{
         switch (islem) {
             case "sil":
@@ -275,12 +271,15 @@ export default function CvDuzenle(){
     }
 
 
+    const [cv, setCv] = useState()
 
     useEffect(() =>{
+
+        const veri = {id:Date.now(),kisiselBilgiler, egitimler, deneyimler}
+        setCv(veri)
+
         const handler = setTimeout(()=>{
-            const veri = {kisiselBilgiler, egitimler, deneyimler}
             localStorage.setItem(cvIsmi, JSON.stringify(veri))            
-            console.log(JSON.parse(localStorage.getItem(cvIsmi)).kisiselBilgiler.isimSoyIsim);
         },500)
 
 
@@ -356,6 +355,39 @@ export default function CvDuzenle(){
                 ))
                 break;
         }
+    }
+
+
+
+    const [width, setWidth] = useState(window.innerWidth * 0.8);
+    const [divBilgiBoloncugu, setDivBilgiBoloncugu] = useState(true)
+    
+    useEffect(() => {
+
+        const handleResize = () => setWidth(window.innerWidth * 0.8);      
+        window.addEventListener("resize", handleResize);
+
+        
+        const klavyeTakibi = (e)=>{
+            if(e.ctrlKey && e.key === "s"){
+                e.preventDefault()
+                setDivBilgiBoloncugu(true)
+            }   
+        }
+        window.addEventListener("keydown", klavyeTakibi)
+        
+
+        return (
+            () => window.removeEventListener("resize", handleResize),
+            () => window.removeEventListener("keydown", klavyeTakibi)
+        );
+    }, []);
+
+
+    const kaydirilacakYer = useRef(null) 
+
+    const uzunOkTıklandı = () => {
+        kaydirilacakYer.current?.scrollIntoView({ behavior: "smooth" })
     }
 
 
@@ -469,19 +501,40 @@ export default function CvDuzenle(){
                         </div>
                     ))}
                 </div>
-            </div>
-            {/* <div id="sayfaGorunumu" aria-label="Sayfa Görünümü">
-                    <div>
-                        <h1>{kisiselBilgiler.isimSoyIsim}</h1>
-                        <p><img src={img_email} alt="mail" />{kisiselBilgiler.email}</p>
-                        <p><img src={img_telefon} alt="telefon" />{kisiselBilgiler.telefon}</p>
-                        <p><img src={img_lokasyon} alt="lokasyon" />{kisiselBilgiler.adres}</p>
-                    </div>
-                    <div>
-                        <h2>Eğitim</h2>
 
+
+                <div className="div-kaydir">
+                    <img 
+                    src={img_uzunOk} 
+                    alt="Aşşağı Yönde Ok" 
+                    onClick={uzunOkTıklandı}
+                    />
+                </div>
+
+
+                <div className="div-UyariBoloncugu">
+                    <h1>Uyarı</h1>
+                    <p>Cv ismi kayıt için önemlidir eğerki kullandığınız isimde başka bir cv var ise ozaman önceki cv kaybolur.</p>
+                </div>
+
+                { divBilgiBoloncugu && 
+                    <div 
+                    className="div-BilgilendirmeBoloncugu"
+                    onAnimationEnd={()=>setDivBilgiBoloncugu(false)}
+                    >
+                        <p>Cv'ler otomatik kayıt edilmektedir.</p>
                     </div>
-            </div> */}
+                }
+
+            </div>
+            <div
+            ref={kaydirilacakYer}
+            >
+                    <CvSayfaOlusturucu 
+                    veri={cv ? [cv] : null} 
+                    width={width}
+                    />
+            </div>
         </>
     )
 }

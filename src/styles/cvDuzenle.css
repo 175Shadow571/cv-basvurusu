@@ -1,17 +1,17 @@
 @media (min-width:300px) {
-    #sayfaDuzenlemeKısmı input, textarea{
+    #sayfaDuzenlemeKısmı :is(input, textarea){
         color: #382924;
         background-color: inherit;
         font-family: 'Times New Roman', Times, serif;
         border: 0;
         border-bottom: 2.5px dashed black;
     }
-    #sayfaDuzenlemeKısmı h1, h2, h3, p, label{
+    #sayfaDuzenlemeKısmı :is(h1, h2, h3, p, label){
         color: black;
         font-family: 'Times New Roman', Times, serif;
         
     }
-    #sayfaDuzenlemeKısmı label, input, textarea{
+    #sayfaDuzenlemeKısmı :is(label, input, textarea){
         font-weight: 600;
     }
     #sayfaDuzenlemeKısmı textarea{
@@ -19,6 +19,7 @@
         resize: vertical;
     }
     #sayfaDuzenlemeKısmı{
+        width: 80%;
         display: grid;
         grid-template-columns: 1fr;
         justify-content: center;
@@ -31,7 +32,7 @@
         transition: max-height 0.5s ease-out;
     }
 
-    #sayfaDuzenlemeKısmı form>div, #div_cvBaslik{
+    #sayfaDuzenlemeKısmı :is(form>div, #div_cvBaslik){
         display: flex;
         flex-direction: column;
     }
@@ -43,7 +44,7 @@
         border: 2.5px solid rgba(0, 0, 0);
         border-radius: 18px;
     }
-    #sayfaDuzenlemeKısmı #kisiselBilgiler, .egitimVeDeneyimAlanlari{
+    #sayfaDuzenlemeKısmı :is(#kisiselBilgiler, .egitimVeDeneyimAlanlari){
         margin: 4px;
         padding: 12px;
     }
@@ -66,40 +67,40 @@
         border-bottom: 1.5px solid black;
     }
 
-    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton button, .div-deneyimlerAcKapaButton button{
+    #sayfaDuzenlemeKısmı :is(.div-egitimAcKapaButton button, .div-deneyimlerAcKapaButton button){
         background-color: inherit;
         border: none;
         cursor: pointer;
     }
-    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton button img, .div-deneyimlerAcKapaButton button img{
+    #sayfaDuzenlemeKısmı :is(.div-egitimAcKapaButton button img, .div-deneyimlerAcKapaButton button img){
         width: 28px;
         transition: transform 0.8s ease-in-out;
     }
 
-    #sayfaDuzenlemeKısmı .denemyimKapsayici, .egitimKapsayici{
+    #sayfaDuzenlemeKısmı :is(.denemyimKapsayici, .egitimKapsayici){
         margin-top: 12px;
         
         animation: eklemeAnimasyonu 0.7s ease-out ;
     }
 
-    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton, .div-deneyimlerAcKapaButton{
+    #sayfaDuzenlemeKısmı :is(.div-egitimAcKapaButton, .div-deneyimlerAcKapaButton){
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-radius: 12px 12px 0 0;
     }
 
-    #sayfaDuzenlemeKısmı .div-egitimAcKapaButton > div:first-of-type, .div-deneyimlerAcKapaButton > div:first-of-type{
+    #sayfaDuzenlemeKısmı :is(.div-egitimAcKapaButton > div:first-of-type, .div-deneyimlerAcKapaButton > div:first-of-type){
         display: flex;
     }
-    #sayfaDuzenlemeKısmı .div-formEgitim, .div-formEgitim{        
+    #sayfaDuzenlemeKısmı :is(.div-formEgitim, .div-formEgitim){        
         width: 90%;
         border-radius: 0 0 12px 12px;
         transform-origin: top center;
     }
 
-    #sayfaDuzenlemeKısmı .div-formEgitim, .div-formEgitim,
-     .div-egitimAcKapaButton, .div-deneyimlerAcKapaButton{
+    #sayfaDuzenlemeKısmı :is(.div-formEgitim, .div-formEgitim,
+     .div-egitimAcKapaButton, .div-deneyimlerAcKapaButton){
         background-color: #789C93;
         padding: 12px;
         width: 100%;
@@ -125,11 +126,47 @@
     }
     
     #sayfaDuzenlemeKısmı .formSil{
-        transition: opacity 0.6s ease, filter 0.6s ease;
+        transition: opacity 0.8s ease, filter 0.8s ease;
 
         opacity: 0;
         filter: blur(10px);
     }
+
+
+    #sayfaDuzenlemeKısmı .div-kaydir{
+        position: fixed;
+        bottom: 40px;
+        right: 20px;
+        background-color: rgba(255, 255, 255, 0.226);
+        border-radius: 100%;
+        width: 45px;
+
+        animation: okHareketi 1s ease-out infinite alternate;
+    }
+
+    #sayfaDuzenlemeKısmı :is(.div-UyariBoloncugu, .div-BilgilendirmeBoloncugu){
+        position: absolute;
+        background-color: white;
+        padding: 12px;
+        border-radius: 22px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-200px);
+    }
+    
+    #sayfaDuzenlemeKısmı .div-UyariBoloncugu{
+        top: 80px;
+        animation: uyari 7s ease-in-out forwards;
+    }
+    
+    #sayfaDuzenlemeKısmı .div-UyariBoloncugu :is(h1,p){
+        color: #E00000;
+    }
+
+    #sayfaDuzenlemeKısmı .div-BilgilendirmeBoloncugu{
+        top: 26px;
+        animation: bilgilendirme 7s ease-in-out;
+    }
+
 
     @keyframes eklemeAnimasyonu {
         0%{
@@ -159,5 +196,44 @@
         }
     }
 
+
+    @keyframes okHareketi {
+        from{
+            transform: translateY(8px);
+        }to{
+            transform: translateY(0px);
+        }
+    }
+
+    @keyframes uyari {
+        15%{
+            transform: translateX(-50%) translateY(0);
+        }
+        85%{
+            transform: translateX(-50%) translateY(0);
+        }
+        99%{
+            transform: translateX(-50%) translateY(200);
+        }
+        100%{
+            display: none;
+        }
+
+    }
+
+    @keyframes bilgilendirme {
+        15%{
+            transform: translateX(-50%) translateY(0);
+        }
+        85%{
+            transform: translateX(-50%) translateY(0);
+        }
+        99%{
+            transform: translateX(-50%) translateY(200);
+        }
+        100%{
+            display: none;
+        }
+    }
 
 }

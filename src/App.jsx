@@ -4,7 +4,7 @@ import Toolbar from './components/Toolbar'
 import Header from './components/Header'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import CvDuzenle from './components/CvDuzenle'
-
+import Cvler from './components/Cvler'
 
 function App() {
   const [headerAcik, setHeaderAcik] = useState(false)
@@ -39,6 +39,7 @@ function App() {
 
         <Routes>
           <Route path='/cvOlustur/cvDuzenle' element={<CvDuzenle />}/>
+          <Route path='/cvOlustur/Cvler' element={<Cvler/>}/>
         </Routes>
       </main>
 

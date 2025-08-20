@@ -1,0 +1,46 @@
+@media (min-width: 300px){
+    .cvSayfasi{
+        background-color: white;
+        color: black;
+    }
+
+
+    .cvSayfasi img{
+        display: inline;
+    }
+    
+    .cvSayfasi .div-kisiselBilgiler{
+        background-color: black;
+    }
+    
+    .cvSayfasi .div-kisiselBilgiler :is(h1,p){
+        color: white;
+        
+    }
+    .cvSayfasi :is(h1, h2){
+        text-align: center;
+    }
+
+    .cvSayfasi .div-kisiselBilgiler div{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+
+    .cvSayfasi .div-egitimler > div{
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .cvSayfasi .div-egitimler :is(h2, h3, p),
+    .cvSayfasi .div-deneyimler :is(h2, h3, p){
+        color: black;
+    }
+    
+    .cvSayfasi .div-egitimler h2,
+    .cvSayfasi .div-deneyimler h2{
+        background-color: rgb(221, 221, 221);
+    }
+    
+}
