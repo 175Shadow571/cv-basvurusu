@@ -14,7 +14,7 @@ function App() {
   const location = useLocation()
 
   useEffect(()=>{
-    if(location.pathname === "/cvOlustur/cvDuzenle") {seturlKontrolu(true)}
+    if(location.pathname.startsWith("/cvOlustur")) {seturlKontrolu(true)}
     else {seturlKontrolu(false)} 
     setHeaderAcik(false)
     settoolbarAcik(false)
@@ -39,7 +39,7 @@ function App() {
 
         <Routes>
           <Route path='/cvOlustur/cvDuzenle' element={<CvDuzenle />}/>
-          <Route path='/cvOlustur/Cvler' element={<Cvler/>}/>
+          <Route path='/Cvler' element={<Cvler/>}/>
         </Routes>
       </main>
 

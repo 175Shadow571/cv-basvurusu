@@ -274,8 +274,8 @@ export default function CvDuzenle(){
     const [cv, setCv] = useState()
 
     useEffect(() =>{
-
-        const veri = {id:Date.now(),kisiselBilgiler, egitimler, deneyimler}
+        if(cvIsmi.length < 1) return
+        const veri = {cvIsmi,id:Date.now(),kisiselBilgiler, egitimler, deneyimler}
         setCv(veri)
 
         const handler = setTimeout(()=>{
@@ -363,7 +363,7 @@ export default function CvDuzenle(){
     const [divBilgiBoloncugu, setDivBilgiBoloncugu] = useState(true)
     
     useEffect(() => {
-
+        
         const handleResize = () => setWidth(window.innerWidth * 0.8);      
         window.addEventListener("resize", handleResize);
 
@@ -531,7 +531,7 @@ export default function CvDuzenle(){
             ref={kaydirilacakYer}
             >
                     <CvSayfaOlusturucu 
-                    veri={cv ? [cv] : null} 
+                    veri={cv ? cv : null} 
                     width={width}
                     />
             </div>

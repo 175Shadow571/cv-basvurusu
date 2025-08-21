@@ -42,7 +42,7 @@ export default function Header({menuAcik, toggleMenu}){
                 name="Cv'ler" 
                 id="button_cvler" 
                 tabIndex={menuAcik ? 0 : -1}
-                onClick={()=> navigate("/cvOlustur/Cvler")}
+                onClick={()=> navigate("/Cvler")}
                 />
 
                 <Button 
@@ -51,11 +51,11 @@ export default function Header({menuAcik, toggleMenu}){
                 tabIndex={menuAcik ? 0 : -1}
                 />
 
-                <Button 
+                {/* <Button 
                 name="Özel sayfa düzeni" 
                 id="button_ozelSayfaDuzeni" 
                 tabIndex={menuAcik ? 0 : -1}
-                />
+                /> */}
 
             </nav>
         </header>
